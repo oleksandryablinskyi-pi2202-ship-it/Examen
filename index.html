@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ua">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    Купити:
+
+    <select name="first_curr" id="first_curr">
+        <option value="uah">Гривні</option>
+        <option value="usd">Долари</option>
+        <option value="eur">Євро</option>
+    </select>
+
+    за:
+
+    <select name="second_curr" id="second_curr">
+        <option value="uah">Гривні</option>
+        <option value="usd" selected>Долари</option>
+        <option value="eur">Євро</option>
+    </select>
+
+    <label for="num">Купити суму:</label><input type="text" id="num">
+    <p>Вартість: <b id="result"></b></p>
+    <script>
+        const rates = {
+            uah: 1,
+            usd: 42,
+            eur: 49
+        };
+
+        const firstCurr = document.getElementById('first_curr');
+        const secondCurr = document.getElementById('second_curr');
+        const numInput = document.getElementById('num');
+        const result = document.getElementById('result');
+
+        function updateOptions() {
+            for (let option of secondCurr.options) {
+                option.disabled = option.value === firstCurr.value;
+            }
+            for (let option of firstCurr.options) {
+                option.disabled = option.value === secondCurr.value;
+            }
+        }
+
+        function convert() {
+            const amount = parseFloat(numInput.value);
+
+            if (isNaN(amount)) {
+                result.textContent = '';
+                return;
+            }
+
+            const from = firstCurr.value;
+            const to = secondCurr.value;
+
+            const converted = amount * (rates[from] / rates[to]);
+
+            result.textContent = converted.toFixed(2);
+        }
+
+        firstCurr.addEventListener('change', () => {
+            updateOptions();
+            convert();
+        });
+
+        secondCurr.addEventListener('change', convert);
+        numInput.addEventListener('input', convert);
+        updateOptions();
+    </script>
+</body>
+
+</html>
